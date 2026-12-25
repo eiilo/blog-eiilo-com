@@ -1,7 +1,10 @@
 ---
 import { render } from "astro:content";
 import Page from "../layouts/Page.astro";
+import JsonLd from "../components/JsonLd.astro";
+import Link from "../components/ui/Link.astro";
 import { getPosts, formatDate } from "../data/content";
+import { article } from "../data/schema";
 
 export async function getStaticPaths() {
   return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
@@ -9,10 +12,15 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <Page title={post.data.title} description={post.data.description} meta={formatDate(post.data.date)} type="article">
   <meta slot="head" property="article:published_time" content={post.data.date.toISOString()} />
+  <JsonLd
+    slot="head"
+    items={[article("BlogPosting", url, post.data.title, post.data.description, post.data.date)]}
+  />
   <Content />
-  <p class="back"><a class="btn is-quiet is-small" href="/">All posts</a></p>
+  <p class="back"><Link class="btn is-quiet is-small" href="/">All posts</Link></p>
 </Page>

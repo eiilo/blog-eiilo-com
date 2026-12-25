@@ -8,6 +8,12 @@ It is a static site built with [Astro](https://astro.build). `npm run build`
 writes plain files to `dist/`, and a GitHub Actions workflow publishes them
 to GitHub Pages.
 
+The links, headings, cards, icons and the menu are
+[empty-tortilla](https://empty-tortilla.com/) components, written with the
+files in `src/components/ui/`. How they work, and what is not one and why, is
+in the `eiilo-com` README under "Components". This site's icons are in
+`src/data/icons.ts`.
+
 ## Run it
 
 ```sh
@@ -60,14 +66,20 @@ src/pages/index.astro   the list of posts
 src/pages/[id].astro    a post
 src/pages/rss.xml.js    the feed
 src/layouts/            Base (<head>, top bar, footer; the links go to eiilo.com) and Page
-src/components/         logo, cards
+src/data/icons.ts       the icons
+src/scripts/            motion.js (reveal on scroll, card tilt) and components.js (loads the components)
+src/components/         cards
+src/components/ui/      the empty-tortilla components
 scripts/new.mjs         `npm run new`
-public/                 copied as is: CNAME, robots.txt, favicon
+scripts/lastmod.mjs     the dates in the sitemap, from the Git history
+public/                 copied as is: CNAME, robots.txt, favicon, the share picture (drawn by `scripts/share-cards.mjs` in `eiilo-com`)
 ```
 
 These are copies of the files in `eiilo-com`; when the look of eiilo.com
-changes, copy them again: `src/styles/global.css`, `src/scripts/motion.js`
-and `src/components/EntryCards.astro`.
+changes, copy them again: `src/styles/global.css`, everything in
+`src/scripts/` and `src/components/ui/`, `src/data/svg.ts`,
+`src/data/schema.ts`, `src/components/JsonLd.astro`, `scripts/lastmod.mjs` and
+`src/components/EntryCards.astro`.
 
 The blog is kept plain: page titles have no drifting products or 3D logo
 behind them, so `src/layouts/Page.astro` is this site's own and is not copied.

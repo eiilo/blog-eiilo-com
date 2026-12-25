@@ -1,18 +1,29 @@
 ---
 import Page from "../layouts/Page.astro";
 import EntryCards from "../components/EntryCards.astro";
+import JsonLd from "../components/JsonLd.astro";
+import Empty from "../components/ui/Empty.astro";
+import Text from "../components/ui/Text.astro";
 import { getPosts } from "../data/content";
+import { organization, webSite } from "../data/schema";
 
 const posts = await getPosts();
+const description = "Longer writing from eiilo: announcements, how we work and what we learn.";
 const years = [...new Set(posts.map((post) => post.data.date.getUTCFullYear()))];
 ---
 
-<Page title="Blog" prose={false}>
-  {posts.length === 0 && <p class="empty">No posts yet.</p>}
+<Page
+  title="Blog"
+  headTitle="eiilo blog: announcements, how we work and what we learn"
+  description={description}
+  prose={false}
+>
+  <JsonLd slot="head" items={[webSite("eiilo blog", "https://blog.eiilo.com/", description), organization]} />
+  {posts.length === 0 && <Empty text="No posts yet." />}
   {
     years.map((year) => (
       <>
-        <h2 class="year">{year}</h2>
+        <Text variant="h2" class="year">{year}</Text>
         <EntryCards entries={posts.filter((post) => post.data.date.getUTCFullYear() === year)} base="/" empty="" />
       </>
     ))
